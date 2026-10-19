@@ -1,0 +1,356 @@
+/* --- Hero.module.css --- */
+
+/* Base Section */
+.section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6rem 1.5rem 2rem 1.5rem; /* pt-24 pb-8 px-6 */
+}
+
+/* Background Grid */
+.gridBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: linear-gradient(to right, #888 1px, transparent 1px),
+    linear-gradient(to bottom, #888 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 100%);
+}
+
+/* Radial Glow */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(600px circle at 50% 50%, rgba(230, 57, 70, 0.15), transparent 60%);
+}
+
+/* Main Container */
+.container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 72rem; /* max-w-6xl */
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Photo Area */
+.photoColumn {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.photoWrapper {
+  position: relative;
+}
+
+.photoGlow {
+  position: absolute;
+  inset: -1rem;
+  border-radius: 1.5rem;
+  background-color: rgba(230, 57, 70, 0.2);
+  filter: blur(24px);
+}
+
+.photo {
+  position: relative;
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Floating Badge */
+.badge {
+  position: absolute;
+  bottom: -1.5rem;
+  left: -1.5rem;
+  background-color: rgba(15, 15, 15, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid #374151;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.badgeNumber {
+  color: #e63946;
+  font-weight: 700;
+  font-size: 1.875rem;
+  line-height: 1;
+}
+
+.badgeText {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+/* Right Column Text */
+.textColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+/* Status Indicator */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  background-color: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  font-size: 0.75rem;
+  font-weight: 500;
+  align-self: center;
+}
+
+.statusDot {
+  position: relative;
+  display: flex;
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+.statusPing {
+  position: absolute;
+  display: inline-flex;
+  height: 100%;
+  width: 100%;
+  border-radius: 9999px;
+  background-color: #4ade80;
+  opacity: 0.75;
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.statusInner {
+  position: relative;
+  display: inline-flex;
+  border-radius: 9999px;
+  height: 0.5rem;
+  width: 0.5rem;
+  background-color: #22c55e;
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Typography */
+.h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff; /* Assuming dark mode default for hero text */
+}
+
+.gradientText {
+  background: linear-gradient(to right, #e63946, #fb923c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitleMain {
+  font-size: 1.25rem;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.subtitleSub {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.accentDot {
+  height: 0.375rem;
+  width: 0.375rem;
+  border-radius: 9999px;
+  background-color: #e63946;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+.description {
+  font-size: 1rem;
+  color: #94a3b8;
+  line-height: 1.625;
+  max-width: 32rem;
+  margin: 0.5rem auto 0;
+}
+
+/* Tech Stack */
+.techStackContainer {
+  padding-top: 0.5rem;
+}
+
+.techStackLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-bottom: 0.75rem;
+}
+
+.techIcons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.25rem;
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.techIcons svg:hover {
+  color: #e63946;
+  transition: color 0.2s;
+}
+
+/* Actions / Buttons */
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.socialBtn {
+  padding: 0.75rem;
+  border-radius: 9999px;
+  background-color: #0f0f0f;
+  border: 1px solid #374151;
+  color: #ffffff;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.socialBtn:hover {
+  color: #e63946;
+  border-color: rgba(230, 57, 70, 0.5);
+}
+
+/* Scroll Indicator */
+.scrollIndicator {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  color: #94a3b8;
+  transition: color 0.2s;
+}
+
+.scrollIndicator:hover {
+  color: #e63946;
+}
+
+/* --- Media Queries (Mobile / Desktop) --- */
+@media (min-width: 768px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+  
+  .photoColumn {
+    justify-content: flex-end;
+  }
+
+  .textColumn {
+    text-align: left;
+  }
+
+  .statusBadge {
+    align-self: flex-start;
+  }
+
+  .subtitleSub {
+    justify-content: flex-start;
+  }
+
+  .description {
+    margin: 0;
+  }
+
+  .techIcons {
+    justify-content: flex-start;
+  }
+
+  .actionsRow {
+    justify-content: flex-start;
+  }
+
+  .badge {
+    left: -2.5rem;
+  }
+
+  .h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .h1 {
+    font-size: 3.75rem;
+  }
+}
+
+/* Dark Mode Overrides (if needed) */
+@media (prefers-color-scheme: light) {
+  .h1 { color: #171717; }
+  .subtitleMain { color: #171717; }
+  .description { color: #4b5563; }
+  .gridBg { opacity: 0.4; }
+  .socialBtn { background-color: #f5f5f5; border-color: #e5e5e5; color: #171717; }
+  .badge { background-color: rgba(245, 245, 245, 0.9); border-color: #e5e5e5; }
+}

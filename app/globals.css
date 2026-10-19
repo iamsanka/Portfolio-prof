@@ -1,42 +1,52 @@
 @import "tailwindcss";
 
+@theme {
+  --color-accent: #e63946;
+  --color-primary: #e5e5e5;
+  --color-secondary: #f5f5f5;
+  --color-textMain: #171717;
+  --color-textSub: #4b5563;
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-accent: #e63946;
+    --color-primary: #1a1a1a;
+    --color-secondary: #0f0f0f;
+    --color-textMain: #ffffff;
+    --color-textSub: #94a3b8;
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-/* LIGHT MODE */
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-
-  --secondary: #f5f5f5;
-  /* light card background */
-  --primary: #e5e5e5;
-  /* light subtle background */
-  --accent: #e63946;
-  /* your red accent */
-  --textMain: #171717;
-  /* black */
-  --textSub: #4b5563;
-  /* gray-600 */
-}
-
-/* DARK MODE */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-
-    --secondary: #0f0f0f;
-    --primary: #1a1a1a;
-    --accent: #e63946;
-    --textMain: #ffffff;
-    --textSub: #94a3b8;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Offset anchor scrolls so the fixed navbar doesn't cover section titles */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Respect reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

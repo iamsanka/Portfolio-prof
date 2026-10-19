@@ -1,0 +1,155 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid transparent;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: transparent;
+}
+
+.navScrolled {
+  background-color: rgba(10, 10, 10, 0.8); /* Dark mode default */
+  border-bottom-color: #1f2937;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.navContainer {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-textMain);
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--color-accent);
+}
+
+.desktopLinks {
+  display: none; /* Hidden on mobile */
+  gap: 2rem;
+  color: var(--color-textMain);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.navLink {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s;
+}
+
+.navLink:hover {
+  color: var(--color-accent);
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 0;
+  background-color: var(--color-accent);
+  transition: all 0.3s ease;
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+/* Hamburger Button */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  z-index: 60;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburgerLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-textMain);
+  transition: all 0.2s ease;
+}
+
+.lineTop { transform: translateY(-6px); }
+.lineMiddle { opacity: 1; }
+.lineBottom { transform: translateY(6px); }
+
+.lineTopOpen { transform: rotate(45deg); }
+.lineMiddleOpen { opacity: 0; }
+.lineBottomOpen { transform: rotate(-45deg); }
+
+/* Mobile Menu Overlay */
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background-color: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.mobileLink {
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: var(--color-textMain);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.mobileLink:hover {
+  color: var(--color-accent);
+}
+
+/* Light Mode Overrides */
+@media (prefers-color-scheme: light) {
+  .navScrolled {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-bottom-color: #e5e5e5;
+  }
+  .mobileMenu {
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* Desktop Breakpoint */
+@media (min-width: 768px) {
+  .desktopLinks {
+    display: flex;
+  }
+  .hamburger {
+    display: none;
+  }
+  .mobileMenu {
+    display: none;
+  }
+}

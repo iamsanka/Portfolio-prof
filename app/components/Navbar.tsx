@@ -1,127 +1,100 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { fadeUp, stagger } from "@/lib/animations";
+import styles from "./Navbar.module.css";
+
+const links = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#certifications", label: "Certifications" },
+  { href: "#footer", label: "Contact" },
+  { href: "https://dev.to/iamsanka", label: "Blog", external: true },
+];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
 
   return (
     <>
-      {/* NAVBAR */}
-      <nav
-        className="
-          fixed top-0 left-0 w-full z-50 
-          bg-transparent 
-          backdrop-blur-md 
-          border-b border-transparent
-        "
-      >
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-          {/* Logo */}
-          <Link href="/" className="text-2xl font-bold text-[var(--textMain)]">
-            SanD
-          </Link>
+      <nav className={`${styles.nav} ${scrolled ? styles.navScrolled : ""}`}>
+        <div className={styles.navContainer}>
+          <Link href="/" className={styles.logo}>SanD</Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-8 text-[var(--textMain)]">
-            <Link href="#home" className="hover:text-accent transition">
-              Home
-            </Link>
-            <Link href="#about" className="hover:text-accent transition">
-              About
-            </Link>
-            <Link href="#projects" className="hover:text-accent transition">
-              Projects
-            </Link>
-            <Link
-              href="#certifications"
-              className="hover:text-accent transition"
-            >
-              Certifications
-            </Link>
-            <Link href="#footer" className="hover:text-accent transition">
-              Contact
-            </Link>
-            <Link
-              href="https://dev.to/iamsanka"
-              target="_blank"
-              className="hover:text-accent transition"
-            >
-              Blog
-            </Link>
+          <div className={styles.desktopLinks}>
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                className={styles.navLink}
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Hamburger Button */}
           <button
-            className="md:hidden text-[var(--textMain)] text-3xl transition-transform duration-300"
             onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className={styles.hamburger}
           >
-            {open ? "✕" : "☰"}
+            <span className={`${styles.hamburgerLine} ${styles.lineTop} ${open ? styles.lineTopOpen : ""}`} />
+            <span className={`${styles.hamburgerLine} ${styles.lineMiddle} ${open ? styles.lineMiddleOpen : ""}`} />
+            <span className={`${styles.hamburgerLine} ${styles.lineBottom} ${open ? styles.lineBottomOpen : ""}`} />
           </button>
         </div>
       </nav>
 
-      {/* BACKDROP OVERLAY */}
-      {open && (
-        <div
-          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
-          onClick={() => setOpen(false)}
-        ></div>
-      )}
-
-      {/* MOBILE MENU */}
-      <div
-        className={`md:hidden fixed top-16 left-0 w-full bg-white/95 dark:bg-secondary/95 backdrop-blur-sm border-b border-gray-300 dark:border-gray-700 z-50 px-6 py-6 space-y-4 text-[var(--textMain)] transform transition-all duration-300 ${
-          open
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 -translate-y-5 pointer-events-none"
-        }`}
-      >
-        <Link
-          href="#home"
-          onClick={() => setOpen(false)}
-          className="block text-lg"
-        >
-          Home
-        </Link>
-        <Link
-          href="#about"
-          onClick={() => setOpen(false)}
-          className="block text-lg"
-        >
-          About
-        </Link>
-        <Link
-          href="#projects"
-          onClick={() => setOpen(false)}
-          className="block text-lg"
-        >
-          Projects
-        </Link>
-        <Link
-          href="#certifications"
-          onClick={() => setOpen(false)}
-          className="block text-lg"
-        >
-          Certifications
-        </Link>
-        <Link
-          href="#footer"
-          onClick={() => setOpen(false)}
-          className="block text-lg"
-        >
-          Contact
-        </Link>
-        <Link
-          href="https://dev.to/iamsanka"
-          target="_blank"
-          onClick={() => setOpen(false)}
-          className="block text-lg"
-        >
-          Blog
-        </Link>
-      </div>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className={styles.mobileMenu}
+          >
+            <motion.div
+              variants={stagger}
+              initial="hidden"
+              animate="show"
+              className="flex flex-col items-center gap-8"
+            >
+              {links.map((link) => (
+                <motion.div key={link.href} variants={fadeUp}>
+                  <Link
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={styles.mobileLink}
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
+              ))}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

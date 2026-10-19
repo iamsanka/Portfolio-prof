@@ -1,0 +1,166 @@
+/* --- Projects.module.css --- */
+
+.section {
+  padding-top: 4rem;
+  padding-bottom: 6rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  max-width: 72rem; /* max-w-6xl */
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--color-textMain);
+}
+
+.titleUnderline {
+  display: block;
+  margin: 0.75rem auto 0;
+  height: 4px;
+  width: 3rem;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+}
+
+.subtitle {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--color-textSub);
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Project Grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Project Card */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.5rem;
+  border: 1px solid #e5e7eb;
+  background-color: var(--color-secondary);
+  padding: 1.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(230, 57, 70, 0.4);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Subtle top line on hover */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.category {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.projectTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-textMain);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.projectDescription {
+  font-size: 0.875rem;
+  color: var(--color-textSub);
+  line-height: 1.625;
+  margin-bottom: 2rem;
+  flex-grow: 1; /* Pushes the button to the bottom */
+}
+
+/* Card Footer / Link */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.viewLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-textMain);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.viewLink:hover {
+  color: var(--color-accent);
+}
+
+.arrowIcon {
+  transition: transform 0.3s ease;
+}
+
+.viewLink:hover .arrowIcon {
+  transform: translateX(4px);
+}
+
+/* Dark Mode Overrides */
+@media (prefers-color-scheme: dark) {
+  .card {
+    border-color: #1f2937;
+  }
+  .card:hover {
+    border-color: rgba(230, 57, 70, 0.4);
+  }
+}
+
+/* Tablet Breakpoint */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .title {
+    font-size: 2.25rem;
+  }
+}
+
+/* Desktop Breakpoint */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,10 +1,12 @@
 import "./globals.css";
-import Navbar from "./components/Navbar";
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Navbar from "./components/Navbar";
+import ScrollProgress from "./components/ScrollProgress";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Sanka De Silva | Full Stack Developer",
   description: "Portfolio website of Sanka De Silva",
 };
@@ -16,9 +18,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-primary text-textMain`}>
+      <body className={`${inter.className} text-textMain`}>
+        <ScrollProgress />
         <Navbar />
-        <main className="pt-20">{children}</main>
+        {/* pt-20 removed — each section handles its own top spacing */}
+        <main>{children}</main>
       </body>
     </html>
   );

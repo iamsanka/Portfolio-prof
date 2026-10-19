@@ -1,105 +1,124 @@
 "use client";
-import Button from "./ui/Button";
 
 import { motion } from "framer-motion";
-import {
-  SiNextdotjs,
-  SiReact,
-  SiPostgresql,
-  SiPrisma,
-  SiTailwindcss,
-  SiMongodb,
-} from "react-icons/si";
+import { FaArrowRight } from "react-icons/fa";
+import { fadeUp, stagger } from "@/lib/animations";
+import Reveal from "./Reveal";
+import styles from "./Projects.module.css";
+
+// 8 Projects tailored to your profile
+const projects = [
+  {
+    title: "Ceylon Safiiri",
+    category: "E-Commerce",
+    description:
+      "A premium multi vendor e-commerce platform for authentic Sri Lankan gemstones. Features a complex role based admin backend, automated OTP email verification, a supplier portal, and highly secure Stripe checkout flows.",
+    link: "https://www.ceylonsafiiri.fi",
+  },
+  {
+    title: "Taprobane Ticketing",
+    category: "Event Management",
+    description:
+      "A high concurrency ticketing system for live events. Includes interactive seat selection with atomic locking to prevent double booking, HMAC signed QR validation, and flexible multi currency payment processing.",
+    link: "https://taprobaneticket.vercel.app/",
+  },
+  {
+    title: "WrapMaster",
+    category: "Restaurant Systems",
+    description:
+      "A real time restaurant point of sale and order management system. Streamlines kitchen workflows, tracks live customer orders, and manages inventory with a highly responsive, mobile first interface.",
+    link: "#",
+  },
+  {
+    title: "Taprobane Entertainment",
+    category: "Brand Showcase",
+    description:
+      "A cinematic, highly interactive brand website for a premium live event organizer. Built with immersive animations, smooth scroll-triggered transitions, and optimized media delivery for global audiences.",
+    link: "https://taprobane.fi",
+  },
+  {
+    title: "QuantumShield Simulator",
+    category: "Quantum & Security",
+    description:
+      "A research driven application visualizing post quantum cryptography algorithms. Simulates how traditional encryption methods fail against quantum attacks, demonstrating the need for next gen security.",
+    link: "#",
+  },
+  {
+    title: "FinSentry AI",
+    category: "Artificial Intelligence",
+    description:
+      "An AI powered anomaly detection dashboard for banking transactions. Leverages machine learning to identify fraudulent spending patterns in real time, reducing false positives and securing user assets.",
+    link: "#",
+  },
+  {
+    title: "Mahagedara",
+    category: "Web Platform",
+    description:
+      "A modern, mobile responsive catering and booking platform. Features an interactive menu with ingredient modals, an event gallery, and a seamless contact system to bring authentic cuisine to Finland.",
+    link: "https://mahagedara.fi/",
+  },
+  {
+    title: "Neuro-LMS",
+    category: "EdTech & AI",
+    description:
+      "An intelligent learning management system that uses AI to adapt course difficulty based on student performance metrics. Features real time progress tracking and automated content recommendations.",
+    link: "#",
+  },
+];
 
 export default function Projects() {
-  const projects = [
-    {
-      title: "Taprobane Entertainment",
-      description:
-        "A cinematic, interactive brand website for Taprobane Entertainment featuring immersive animations, smooth scroll-triggered transitions, modular SCSS architecture, and a scalable React component system deployed with Netlify and Cloudflare for global performance.",
-      tech: ["Next.js", "Tailwind", "GSAP", "Framer", "Cloudflare"],
-      link: "https://taprobane.fi",
-    },
-    {
-      title: "Taprobane Entertainment — Ticketing System",
-      description:
-        "A production-grade, fully custom ticketing and checkout platform for Taprobane Entertainment featuring VIP logic, dynamic pricing, QR-based ticket validation, multi-method payments, and a cinematic mobile first experience built for real-world event operations.",
-      tech: [
-        "Next.js",
-        "Prisma",
-        "PostgreSQL",
-        "Tailwind",
-        "Vercel",
-        "Stripe",
-        "Edenred",
-        "Epassi",
-        "QR",
-      ],
-      link: "https://tickets-taprobane.com/",
-    },
-    {
-      title: "Mahagedara",
-      description:
-        "A modern, mobile-responsive catering website for Maha Gedara featuring an interactive menu with ingredient modals, an event gallery, and a seamless contact and booking system to bring authentic Sri Lankan cuisine to Finland’s digital audience.",
-      tech: ["React"],
-      link: "https://mahagedara.fi/",
-    },
-  ];
-
   return (
-    <section id="projects" className="py-20 px-6 max-w-6xl mx-auto">
-      {/* Title */}
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-4xl font-bold mb-12 text-center"
+    <section id="projects" className={styles.section}>
+      
+      <Reveal>
+        <div className={styles.header}>
+          <h2 className={styles.title}>
+            Featured Projects
+            <span className={styles.titleUnderline} />
+          </h2>
+          <p className={styles.subtitle}>
+            A selection of production grade platforms, secure systems, and experimental technologies I have architected.
+          </p>
+        </div>
+      </Reveal>
+
+      <motion.div
+        variants={stagger}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-60px" }}
+        className={styles.grid}
       >
-        Projects
-      </motion.h2>
-
-      {/* Project Grid */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-        {projects.map((project, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            whileHover={{ scale: 1.03 }}
-            className="bg-secondary p-6 rounded-xl shadow-lg border border-gray-700 hover:border-accent transition"
+        {projects.map((project) => (
+          <motion.article
+            key={project.title}
+            variants={fadeUp}
+            className={styles.card}
           >
-            <h3 className="text-2xl font-semibold mb-3">{project.title}</h3>
-
-            <p className="text-textSub mb-4 text-justify">
-              {project.description}
-            </p>
-
-            {/* Tech Badges */}
-            <div className="flex flex-wrap gap-2 mt-4">
-              {project.tech.map((t, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 text-sm bg-primary border border-gray-700 rounded-full text-textSub"
+            <span className={styles.category}>{project.category}</span>
+            <h3 className={styles.projectTitle}>{project.title}</h3>
+            <p className={styles.projectDescription}>{project.description}</p>
+            
+            <div className={styles.cardFooter}>
+              {project.link !== "#" ? (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.viewLink}
                 >
-                  {t}
+                  View Live Project
+                  <FaArrowRight className={styles.arrowIcon} size={14} />
+                </a>
+              ) : (
+                <span className={styles.viewLink} style={{ opacity: 0.6, cursor: "default" }}>
+                  Private Project
                 </span>
-              ))}
+              )}
             </div>
-
-            {/* View Project Button */}
-            <Button
-              as="a"
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6"
-            >
-              View Project
-            </Button>
-          </motion.div>
+          </motion.article>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }

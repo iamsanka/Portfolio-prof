@@ -23,6 +23,16 @@ type ButtonAsAnchor = BaseProps &
 
 type ButtonProps = ButtonAsButton | ButtonAsAnchor;
 
+const baseStyles =
+  "px-5 py-3 rounded-lg font-semibold transition inline-block";
+
+const variantStylesMap: Record<ButtonVariants, string> = {
+  primary: "bg-accent text-white hover:opacity-90",
+  secondary:
+    "bg-secondary text-textMain border border-gray-300 dark:border-gray-700 hover:opacity-90",
+  outline: "border border-textMain text-textMain hover:bg-primary",
+};
+
 export default function Button(props: ButtonProps) {
   const {
     children,
@@ -32,27 +42,9 @@ export default function Button(props: ButtonProps) {
     ...rest
   } = props as any;
 
-  const baseStyles =
-    "px-5 py-3 rounded-lg font-semibold transition inline-block";
-
-  let variantStyles = "";
-
-  if (variant === "primary") {
-    variantStyles =
-      "bg-[var(--accent)] text-white dark:bg-[var(--accent)] dark:text-white hover:opacity-90";
-  }
-
-  if (variant === "secondary") {
-    variantStyles =
-      "bg-[var(--secondary)] text-[var(--textMain)] dark:bg-[var(--secondary)] dark:text-[var(--textMain)] border border-gray-300 dark:border-gray-700 hover:opacity-90";
-  }
-
-  if (variant === "outline") {
-    variantStyles =
-      "border border-[var(--textMain)] text-[var(--textMain)] dark:border-[var(--textMain)] dark:text-[var(--textMain)] hover:bg-[var(--primary)]";
-  }
-
-  const combined = `${baseStyles} ${variantStyles} ${className}`;
+  const combined = `${
+    baseStyles
+  } ${variantStylesMap[variant as ButtonVariants]} ${className}`;
 
   if (as === "a") {
     const anchorProps = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>;
