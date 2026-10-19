@@ -53,7 +53,7 @@ export default function Footer() {
           ))}
         </div>
         <p className="text-sm text-textSub">
-          © {new Date().getFullYear()} SanD — All rights reserved
+          © {new Date().getFullYear()} SanD - All rights reserved
         </p>
       </div>
 
